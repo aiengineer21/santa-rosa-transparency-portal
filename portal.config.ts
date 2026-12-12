@@ -17,8 +17,9 @@ export default defineConfig({
   kind: 'city',
   name: 'City of Santa Rosa, Laguna',
   shortName: 'Santa Rosa',
-  // TODO(user): who runs this portal, and its deployed URL (siteUrl).
+  // TODO(user): confirm who runs this portal.
   operator: { name: 'Community-run, not affiliated with the City Government' },
+  siteUrl: 'https://santa-rosa-budget-portal.vercel.app',
   scope: {
     offices: ['Laguna 2nd District Engineering Office'],
     places: [
