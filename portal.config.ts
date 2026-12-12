@@ -1,32 +1,31 @@
 /**
- * This portal's configuration: the only file a fork needs to edit.
- * What each field means: src/config.ts. Generate one with `npm run setup`;
- * check it against the live API with `npm run check`.
+ * Santa Rosa City, Laguna: FY 2027 budget transparency portal.
+ * The only file this fork edits. Check it with `npm run check`.
  *
- * This default is a worked example: the Province of Bohol. Its three DPWH
- * district engineering offices bring in every DPWH line listed under them;
- * the place name brings in lines from all four programs whose title names
- * Bohol (Central Office projects, farm-to-market roads, health facilities,
- * irrigation). More examples in examples/.
+ * Santa Rosa is a lone legislative district served by the Laguna 2nd District
+ * Engineering Office, which also serves Biñan, Calamba and Laguna's 1st and 2nd
+ * districts (Tier B): its figures are shown whole, never split.
+ *
+ * "Santa Rosa" is also a town in other provinces, so the search needs both
+ * "Santa Rosa" and "Laguna". Titles that write "Sta. Rosa" are not searched:
+ * "Sta." is also the road-stationing marker, and it brings in unrelated lines.
  */
 import { defineConfig } from './src/config';
 
 export default defineConfig({
-  id: 'bohol-province',
-  kind: 'province',
-  name: 'Province of Bohol',
-  shortName: 'Bohol',
-  operator: { name: 'BetterGov.ph', url: 'https://bettergov.ph' },
-  // Where this example is deployed. Change it (or remove it) in your fork.
-  siteUrl: 'https://transparency-portal.bettergov.workers.dev',
+  id: 'santa-rosa-city',
+  kind: 'city',
+  name: 'City of Santa Rosa, Laguna',
+  shortName: 'Santa Rosa',
+  // TODO(user): who runs this portal, and its deployed URL (siteUrl).
+  operator: { name: 'Community-run, not affiliated with the City Government' },
   scope: {
-    offices: [
-      'Bohol 1st District Engineering Office',
-      'Bohol 2nd District Engineering Office',
-      'Bohol 3rd District Engineering Office',
+    offices: ['Laguna 2nd District Engineering Office'],
+    places: [
+      { label: 'Santa Rosa City', q: 'Santa Rosa City', region: 'IV-A' },
+      { label: 'Santa Rosa, Laguna', q: 'Santa Rosa, Laguna', region: 'IV-A' },
     ],
-    places: [{ label: 'Bohol', region: 'VII' }],
-    districts: ['leg:bohol:1st', 'leg:bohol:2nd', 'leg:bohol:3rd'],
+    districts: ['leg:santa-rosa-city:lone'],
     exclude: [],
   },
   reporting: { enabled: false },
